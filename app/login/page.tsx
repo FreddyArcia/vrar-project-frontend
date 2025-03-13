@@ -1,5 +1,10 @@
 "use client";
 
+import { BoxAtom } from "@/components/atoms/box";
+import { ColumnAtom } from "@/components/atoms/column";
+import { HeadingAtom } from "@/components/atoms/heading";
+import { RowAtom } from "@/components/atoms/row";
+import { SectionAtom } from "@/components/atoms/section";
 import { Button } from "@/components/ui/button";
 import { SignupPayload } from "@/lib/api/auth";
 import { useAuth } from "@/lib/hooks/useAuth";
@@ -51,74 +56,89 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen p-4">
-      <div className="w-full max-w-md shadow-md rounded-md p-6 space-y-8">
-        <h1 className="text-2xl font-bold text-center">Auth Playground</h1>
-
-        {/* Login Form */}
-        <form onSubmit={handleLogin} className="space-y-4">
-          <h2 className="text-xl font-semibold">Login</h2>
-          <div>
-            <label className="block mb-1 text-sm font-medium">Email</label>
-            <input
-              type="email"
-              value={loginEmail}
-              onChange={(e) => setLoginEmail(e.target.value)}
-              required
-              className="w-full border px-3 py-2 rounded"
-            />
-          </div>
-          <div>
-            <label className="block mb-1 text-sm font-medium">Password</label>
-            <input
-              type="password"
-              value={loginPassword}
-              onChange={(e) => setLoginPassword(e.target.value)}
-              required
-              className="w-full border px-3 py-2 rounded"
-            />
-          </div>
-          <Button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-          >
-            {loading ? "Cargando..." : "Iniciar sesión"}
-          </Button>
-        </form>
-
-        {/* Signup Form */}
-        <form onSubmit={handleSignup} className="space-y-4">
-          <h2 className="text-xl font-semibold">Registro</h2>
-          <div>
-            <label className="block mb-1 text-sm font-medium">Email</label>
-            <input
-              type="email"
-              value={signupEmail}
-              onChange={(e) => setSignupEmail(e.target.value)}
-              required
-              className="w-full border px-3 py-2 rounded"
-            />
-          </div>
-          <div>
-            <label className="block mb-1 text-sm font-medium">Password</label>
-            <input
-              type="password"
-              value={signupPassword}
-              onChange={(e) => setSignupPassword(e.target.value)}
-              required
-              className="w-full border px-3 py-2 rounded"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50"
-          >
-            {loading ? "Cargando..." : "Registrarse"}
-          </button>
-        </form>
-      </div>
-    </div>
+    <SectionAtom padding="p-0" style={{ height: "100vh" }}>
+      <RowAtom style={{ height: "100%" }}>
+        <ColumnAtom align="center">
+          <BoxAtom>
+            <form onSubmit={handleLogin} className="space-y-4">
+              <HeadingAtom>Login</HeadingAtom>
+              <div>
+                <label className="block mb-1 text-sm font-medium">Email</label>
+                <input
+                  type="email"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  required
+                  className="w-full border px-3 py-2 rounded"
+                />
+              </div>
+              <div>
+                <label className="block mb-1 text-sm font-medium">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  required
+                  className="w-full border px-3 py-2 rounded"
+                />
+              </div>
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
+              >
+                {loading ? "Cargando..." : "Iniciar sesión"}
+              </Button>
+            </form>
+          </BoxAtom>
+          <BoxAtom>
+            <form onSubmit={handleSignup} className="space-y-4">
+              <HeadingAtom>Registro</HeadingAtom>
+              <div>
+                <label className="block mb-1 text-sm font-medium">Email</label>
+                <input
+                  type="email"
+                  value={signupEmail}
+                  onChange={(e) => setSignupEmail(e.target.value)}
+                  required
+                  className="w-full border px-3 py-2 rounded"
+                />
+              </div>
+              <div>
+                <label className="block mb-1 text-sm font-medium">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value={signupPassword}
+                  onChange={(e) => setSignupPassword(e.target.value)}
+                  required
+                  className="w-full border px-3 py-2 rounded"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50"
+              >
+                {loading ? "Cargando..." : "Registrarse"}
+              </button>
+            </form>
+          </BoxAtom>
+        </ColumnAtom>
+        <ColumnAtom
+          align="center"
+          justify="center"
+          className="bg-linear-(--linear-gradient)"
+          style={{ height: "100%" }}
+        >
+          <BoxAtom>
+            <h3>Leading the Way in 3D Visualization</h3>
+          </BoxAtom>
+        </ColumnAtom>
+      </RowAtom>
+    </SectionAtom>
   );
 }
